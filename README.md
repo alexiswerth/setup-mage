@@ -5,6 +5,8 @@ A reusable framework for setting up a persistent legal-workflow agent whose iden
 > **What this repo IS**: public, sanitized templates, folder scaffolds, and setup guides for rebuilding a governed agent environment.
 >
 > **What this repo is NOT**: a working environment or a copy of anyone's private agent. It contains no populated memory, client data, personal information, credentials, or confidential configuration.
+>
+> **The privacy gates are a starting point, not complete protection.** The Pre-Commit Review Gate, the `.gitignore` blocklist, the sanitization standard, and the approval steps are process controls a person runs. They are not a security-engineered system, and they do not guarantee that data is deidentified or kept out of a model without further individual customization. Work with your AI setup of choice to customize them for the environment where you load and use your Mage. If you will use confidential information or client data, or run Mage on a work computer, work with your IT team as well.
 
 ---
 
@@ -97,6 +99,8 @@ Before ANY file gets pushed to this repo, run the 5-step gate (codified in opera
 5. **Update .gitignore**: Add new confidential patterns as they emerge
 
 **PII Sanitization Standard**: Placeholders must be generic enough that surrounding context can't be used to re-identify. Use the broadest category (`[MANAGER]` not `[SVP_LEGAL]`, `[VENDOR]` not `[VENDOR_PRIVACY]`).
+
+This gate is a baseline. Customize it for your environment (see the note at the top of this README).
 
 ---
 
