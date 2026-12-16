@@ -6,6 +6,8 @@ A reusable framework for setting up a persistent legal-workflow agent whose iden
 >
 > **What this repo is NOT**: a working environment or a copy of anyone's private agent. It contains no populated memory, client data, personal information, credentials, or confidential configuration.
 >
+> **It is a starting point.** The author's own Mage instances are private, customized builds that have grown well beyond this kit. Use this structure to build yours, then make it your own.
+>
 > **The privacy gates are a starting point, not complete protection.** The Pre-Commit Review Gate, the `.gitignore` blocklist, the sanitization standard, and the approval steps are process controls a person runs. They are not a security-engineered system, and they do not guarantee that data is deidentified or kept out of a model without further individual customization. Work with your AI setup of choice to customize them for the environment where you load and use your Mage. If you will use confidential information or client data, or run Mage on a work computer, work with your IT team as well.
 
 ---
@@ -15,7 +17,7 @@ A reusable framework for setting up a persistent legal-workflow agent whose iden
 | Folder | Contents |
 |---|---|
 | `github-templates/` | Claude `CLAUDE.md` templates, a Codex `AGENTS.md` template, operating-rules templates, and subagent policy briefings |
-| `voice-profile/` | Sanitized voice profile framework — communication style guide with [PLACEHOLDER] labels for any named individuals/companies |
+| `voice-profile/` | Blank voice profile template plus a cold-start interview for building your own (keep your filled-in profile private) |
 | `folder-scaffolds/` | Empty workspace structures mirroring the local Mac and Google Drive directory layouts |
 | `memory/` | Persistent-memory methods, including the cross-model shared-memory pattern |
 | `scripts/` | Sanitized backup automation for the private memory twin |
@@ -71,7 +73,7 @@ Mage rebuilds from **two** repos that survive any single machine:
 
 Clone both onto a fresh machine, run `setup-guide.md`, and point each supported agent environment at the same external operating layer. The same rules, voice, and accumulated lessons can then load in Claude Code or Codex. Employer-specific configuration, populated practice profiles, and raw client work stay outside the portable layer and must be rebuilt for the new context.
 
-> Keep both repos on an account you control independent of any employer (personal GitHub), and make sure you can reach it — credentials and 2FA not tied to a work device. That independence is what makes the kit actually portable.
+> Keep both repos on an account you control independent of any employer (personal GitHub), and make sure you can reach it, with credentials and 2FA not tied to a work device. That independence is what makes the kit actually portable.
 
 ---
 
@@ -81,7 +83,7 @@ Clone both onto a fresh machine, run `setup-guide.md`, and point each supported 
 See `setup-guide.md`.
 
 ### To set up a new client environment
-Use `github-templates/operating-rules-client-setup.md` — it's the guided fill-in version with an onboarding checklist.
+Use `github-templates/operating-rules-client-setup.md`; it's the guided fill-in version with an onboarding checklist.
 
 ### To teach a workshop on AI governance for legal teams
 Start with `github-templates/operating-rules-template.md` (concepts), then show `github-templates/operating-rules-template-hybrid.md` (what it looks like populated, anonymized).
@@ -93,7 +95,7 @@ Start with `github-templates/operating-rules-template.md` (concepts), then show 
 Before ANY file gets pushed to this repo, run the 5-step gate (codified in operating rules):
 
 1. **Identify**: Template/scaffold (safe) or real content (not safe)?
-2. **Strip**: Remove all real names, PII, confidential data — use generic placeholders
+2. **Strip**: Remove all real names, PII, confidential data; use generic placeholders
 3. **Show**: Diff is reviewed before pushing
 4. **Confirm**: Explicit approval required, no silent commits
 5. **Update .gitignore**: Add new confidential patterns as they emerge
@@ -106,4 +108,4 @@ This gate is a baseline. Customize it for your environment (see the note at the 
 
 ## License
 
-This is a public repository. No license is granted; all rights are reserved.
+Released under the [MIT License](LICENSE). You may use, copy, modify, and share it, including commercially, as long as the copyright and license notice stay with it. Provided as is, without warranty.
