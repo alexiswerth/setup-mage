@@ -1,0 +1,37 @@
+#!/bin/bash
+# Default-deny publishing guard. Git runs this before every push.
+# Blocks the push unless: every file is on .public-manifest, the voice
+# template is the approved blank version, and no pushed commit carries
+# personal-profile files or fingerprints. Turn on once per clone:
+#   git config core.hooksPath .githooks
+z=0000000000000000000000000000000000000000
+fail=0
+block() { echo "BLOCKED: $*" >&2; fail=1; }
+while read -r lref lsha rref rsha; do
+  [ "$lsha" = "$z" ] && continue
+  # Commits being pushed. If the remote's commit is unknown here (stale
+  # clone), scan everything reachable.
+  if [ "$rsha" != "$z" ] && git cat-file -e "$rsha" 2>/dev/null; then
+    range="$rsha..$lsha"
+  else
+    range="$lsha"
+  fi
+  # 1. Default-deny: every file must be on the approved list.
+  manifest=$(git show "$lsha:.public-manifest" 2>/dev/null) || { block ".public-manifest is missing"; continue; }
+  while IFS= read -r f; do
+    printf '%s\n' "$manifest" | grep -qxF -- "$f" || \
+      block "'$f' is not on the approved list. If Alexis wants it public: scripts/approve-public-file.sh '$f', then show her the diff."
+  done < <(git ls-tree -r --name-only "$lsha")
+  # 2. The voice template must be the approved blank version.
+  want=$(git show "$lsha:.githooks/voice-template.sha1" 2>/dev/null)
+  have=$(git rev-parse -q --verify "$lsha:voice-profile/voice-profile.md" 2>/dev/null)
+  [ -n "$want" ] && [ "$have" = "$want" ] || \
+    block "voice-profile/voice-profile.md is not the approved blank template."
+  # 3. No pushed commit may carry personal-profile files or fingerprints.
+  bad=$(git log --format= --name-only $range | grep -iE 'voice-analysis|redlining-methodology|^voice-profile/' | grep -vx 'voice-profile/voice-profile.md' | sort -u)
+  [ -n "$bad" ] && block "pushed commits contain personal files: $bad"
+  hits=$(git log -p --format= $range -- . ':!.githooks' | grep '^+' | grep -iE 'generated from (slack|gmail)|sent mail\) analysis' | head -3)
+  [ -n "$hits" ] && block "personal-profile fingerprint in pushed changes: $hits"
+done
+[ $fail -eq 0 ] || { echo "Push stopped by the publishing guard (.githooks/pre-push)." >&2; exit 1; }
+exit 0

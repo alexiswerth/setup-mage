@@ -106,6 +106,16 @@ This gate is a baseline. Customize it for your environment (see the note at the 
 
 ---
 
+## Publishing guard (default-deny)
+
+Nothing in this repo is published unless it is on an approved list. A pre-push hook (`.githooks/pre-push`) runs before every push and blocks it if:
+
+1. A file is not listed in `.public-manifest`.
+2. `voice-profile/voice-profile.md` is no longer the blank template.
+3. A pushed commit contains a personal profile, or text that marks one (such as a note that it was built from your own messages).
+
+Turn it on once per clone: `git config core.hooksPath .githooks`. To publish a new file on purpose: `scripts/approve-public-file.sh <file>`, then review the diff. The hook stops accidents; it can be skipped deliberately with `--no-verify`, so it does not replace human review.
+
 ## License
 
 Released under the [MIT License](LICENSE). You may use, copy, modify, and share it, including commercially, as long as the copyright and license notice stay with it. Provided as is, without warranty.
